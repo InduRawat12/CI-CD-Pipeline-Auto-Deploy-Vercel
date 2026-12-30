@@ -6,22 +6,26 @@ pipeline {
     }
 
     stages {
-        stage('Install') { 
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                url: 'https://github.com/InduRawat12/CI-CD-Pipeline-Auto-Deploy-Vercel.git'
+            }
+        }
+
+        stage('Install') {
             steps {
                 bat 'npm ci'
             }
         }
-        stage('Test') { 
-            steps {
-                echo 'Skipping tests - no test script found'
-            }
-        }
-        stage('Build') { 
+
+        stage('Build') {
             steps {
                 bat 'npm run build'
             }
         }
-        stage('Deploy') { 
+
+        stage('Deploy') {
             steps {
                 bat 'npx vercel --prod --yes --token=%VERCEL_TOKEN%'
             }
